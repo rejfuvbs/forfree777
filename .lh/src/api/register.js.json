@@ -1,0 +1,54 @@
+{
+    "sourceFile": "src/api/register.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 9,
+            "patches": [
+                {
+                    "date": 1762159592926,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1762179125526,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -4,26 +4,33 @@\n export function register(data) {\r\n   return request({\r\n     url: '/register',\r\n     method: 'post',\r\n-    data:\r\n- data\r\n+    data: data\r\n   })\r\n }\r\n-\r\n-// 检查用户名是否已存在\r\n-export function checkUsername(username) {\r\n-  return request({\r\n-    url: '/checkUsername',\r\n-    method: 'get',\r\n-    params: { username }\r\n+// 模拟注册方法 - 用于测试\r\n+export function mockRegister(data) {\r\n+  return new Promise((resolve, reject) => {\r\n+    // 模拟网络延迟\r\n+    setTimeout(() => {\r\n+      // 模拟成功响应\r\n+      const mockResponse = {\r\n+        code: 200,\r\n+        msg: '注册成功',\r\n+        data: {\r\n+          userId: Math.random().toString(36).substr(2),\r\n+          username: data.\r\n+username\r\n+        }\r\n+      }\r\n+      resolve(mockResponse)\r\n+      \r\n+      // 如果要测试失败情况，可以取消下面的注释\r\n+      // const mockError = {\r\n+      //   code: 500,\r\n+      //   msg: '用户名已存在'\r\n+      // }\r\n+      // reject(mockError)\r\n+    }, 1000)\r\n   })\r\n-}\r\n-\r\n-// 发送邮箱验证码\r\n-export function sendEmailCode(email) {\r\n-  return request({\r\n-    url: '/sendEmailCode',\r\n-    method: 'post',\r\n-    data: { email }\r\n-  })\r\n }\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1762179823530,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,35 +2,9 @@\n \r\n // 用户注册\r\n export function register(data) {\r\n   return request({\r\n-    url: '/register',\r\n+    url: '/system/user/register',  // 修改为这个路径\r\n     method: 'post',\r\n     data: data\r\n   })\r\n }\r\n-// 模拟注册方法 - 用于测试\r\n-export function mockRegister(data) {\r\n-  return new Promise((resolve, reject) => {\r\n-    // 模拟网络延迟\r\n-    setTimeout(() => {\r\n-      // 模拟成功响应\r\n-      const mockResponse = {\r\n-        code: 200,\r\n-        msg: '注册成功',\r\n-        data: {\r\n-          userId: Math.random().toString(36).substr(2),\r\n-          username: data.\r\n-username\r\n-        }\r\n-      }\r\n-      resolve(mockResponse)\r\n-      \r\n-      // 如果要测试失败情况，可以取消下面的注释\r\n-      // const mockError = {\r\n-      //   code: 500,\r\n-      //   msg: '用户名已存在'\r\n-      // }\r\n-      // reject(mockError)\r\n-    }, 1000)\r\n-  })\r\n\\ No newline at end of file\n-}\n"
+                },
+                {
+                    "date": 1762180340285,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,9 +2,9 @@\n \r\n // 用户注册\r\n export function register(data) {\r\n   return request({\r\n-    url: '/system/user/register',  // 修改为这个路径\r\n+    url: '/register',  // 直接调用根路径下的register\r\n     method: 'post',\r\n     data: data\r\n   })\r\n-}\r\n+}\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1762181256564,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,10 +1,27 @@\n import request from '@/utils/request'\r\n \r\n-// 用户注册\r\n+// 用户注册 - 调用真实后端接口\r\n export function register(data) {\r\n+  console.log('调用真实注册接口，数据:', data);\r\n   return request({\r\n-    url: '/register',  // 直接调用根路径下的register\r\n+    url: '/register',\r\n     method: 'post',\r\n     data: data\r\n   })\r\n+}\r\n+\r\n+// 模拟注册方法 - 备用方案\r\n+export function mockRegister(data) {\r\n+  return new Promise((resolve) => {\r\n+    setTimeout(() => {\r\n+      resolve({\r\n+        code: 200,\r\n+        msg: '注册成功',\r\n+        data: {\r\n+          userId: 'user_' + Date.now(),\r\n+          username: data.username\r\n+        }\r\n+      });\r\n+    }, 1000);\r\n+  });\r\n }\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1762181643032,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,18 +1,22 @@\n import request from '@/utils/request'\r\n \r\n // 用户注册 - 调用真实后端接口\r\n export function register(data) {\r\n-  console.log('调用真实注册接口，数据:', data);\r\n+  console.log('调用真实注册接口，数据:', JSON.stringify(data));\r\n   return request({\r\n     url: '/register',\r\n     method: 'post',\r\n-    data: data\r\n+    data: data,\r\n+    headers: {\r\n+      'Content-Type': 'application/json;charset=UTF-8'\r\n+    }\r\n   })\r\n }\r\n \r\n // 模拟注册方法 - 备用方案\r\n export function mockRegister(data) {\r\n+  console.log('使用模拟注册，数据:', JSON.stringify(data));\r\n   return new Promise((resolve) => {\r\n     setTimeout(() => {\r\n       resolve({\r\n         code: 200,\r\n"
+                },
+                {
+                    "date": 1762181972192,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,31 +1,13 @@\n import request from '@/utils/request'\r\n \r\n // 用户注册 - 调用真实后端接口\r\n export function register(data) {\r\n-  console.log('调用真实注册接口，数据:', JSON.stringify(data));\r\n+  console.log('🚀 调用真实后端注册接口');\r\n+  console.log('📦 请求数据:', data);\r\n   return request({\r\n     url: '/register',\r\n     method: 'post',\r\n     data: data,\r\n-    headers: {\r\n-      'Content-Type': 'application/json;charset=UTF-8'\r\n-    }\r\n+    timeout: 10000 // 10秒超时\r\n   })\r\n-}\r\n-\r\n-// 模拟注册方法 - 备用方案\r\n-export function mockRegister(data) {\r\n-  console.log('使用模拟注册，数据:', JSON.stringify(data));\r\n-  return new Promise((resolve) => {\r\n-    setTimeout(() => {\r\n-      resolve({\r\n-        code: 200,\r\n-        msg: '注册成功',\r\n-        data: {\r\n-          userId: 'user_' + Date.now(),\r\n-          username: data.username\r\n-        }\r\n-      });\r\n-    }, 1000);\r\n-  });\r\n }\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1762183719968,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,13 +1,31 @@\n import request from '@/utils/request'\r\n \r\n // 用户注册 - 调用真实后端接口\r\n export function register(data) {\r\n-  console.log('🚀 调用真实后端注册接口');\r\n-  console.log('📦 请求数据:', data);\r\n+  console.log('调用真实注册接口，数据:', JSON.stringify(data));\r\n   return request({\r\n     url: '/register',\r\n     method: 'post',\r\n     data: data,\r\n-    timeout: 10000 // 10秒超时\r\n+    headers: {\r\n+      'Content-Type': 'application/json;charset=UTF-8'\r\n+    }\r\n   })\r\n+}\r\n+\r\n+// 模拟注册方法 - 备用方案\r\n+export function mockRegister(data) {\r\n+  console.log('使用模拟注册，数据:', JSON.stringify(data));\r\n+  return new Promise((resolve) => {\r\n+    setTimeout(() => {\r\n+      resolve({\r\n+        code: 200,\r\n+        msg: '注册成功',\r\n+        data: {\r\n+          userId: 'user_' + Date.now(),\r\n+          username: data.username\r\n+        }\r\n+      });\r\n+    }, 1000);\r\n+  });\r\n }\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1762183739563,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,31 +1,12 @@\n import request from '@/utils/request'\r\n \r\n // 用户注册 - 调用真实后端接口\r\n export function register(data) {\r\n-  console.log('调用真实注册接口，数据:', JSON.stringify(data));\r\n+  console.log('🚀 调用真实后端注册接口');\r\n+  console.log('📦 请求数据:', data);\r\n   return request({\r\n     url: '/register',\r\n     method: 'post',\r\n     data: data,\r\n-    headers: {\r\n-      'Content-Type': 'application/json;charset=UTF-8'\r\n-    }\r\n-  })\r\n-}\r\n-\r\n-// 模拟注册方法 - 备用方案\r\n-export function mockRegister(data) {\r\n-  console.log('使用模拟注册，数据:', JSON.stringify(data));\r\n-  return new Promise((resolve) => {\r\n-    setTimeout(() => {\r\n-      resolve({\r\n-        code: 200,\r\n-        msg: '注册成功',\r\n-        data: {\r\n-          userId: 'user_' + Date.now(),\r\n-          username: data.username\r\n-        }\r\n-      });\r\n-    }, 1000);\r\n\\ No newline at end of file\n-  });\r\n-}\n+    timeout: 10000 // 10秒超时\r\n+  })\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1762183757574,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -8,5 +8,6 @@\n     url: '/register',\r\n     method: 'post',\r\n     data: data,\r\n     timeout: 10000 // 10秒超时\r\n-  })\n\\ No newline at end of file\n+  })\r\n+}\n\\ No newline at end of file\n"
+                }
+            ],
+            "date": 1762159592926,
+            "name": "Commit-0",
+            "content": "import request from '@/utils/request'\r\n\r\n// 用户注册\r\nexport function register(data) {\r\n  return request({\r\n    url: '/register',\r\n    method: 'post',\r\n    data:\r\n data\r\n  })\r\n}\r\n\r\n// 检查用户名是否已存在\r\nexport function checkUsername(username) {\r\n  return request({\r\n    url: '/checkUsername',\r\n    method: 'get',\r\n    params: { username }\r\n  })\r\n}\r\n\r\n// 发送邮箱验证码\r\nexport function sendEmailCode(email) {\r\n  return request({\r\n    url: '/sendEmailCode',\r\n    method: 'post',\r\n    data: { email }\r\n  })\r\n}"
+        }
+    ]
+}

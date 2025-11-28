@@ -1,0 +1,43 @@
+// base color - 粉蓝马卡龙色系调整
+$blue: #7986cb; // 淡紫蓝（主蓝调）
+$light-blue: #b3e5fc; // 浅蓝马卡龙
+$red: #ff8fa3; // 浅粉红（低饱和）
+$pink: #ffccd5; // 浅粉马卡龙
+$green: #c8e6c9; // 浅绿马卡龙（呼应柔和感）
+$tiffany: #81d4fa; // 浅天蓝
+$yellow: #fff0e6; // 浅黄马卡龙（低饱和）
+$panGreen: #c8e6c9; // 统一浅绿
+
+// sidebar - 侧边栏配色调整
+$menuText: #6b7c93; // 蓝灰色文字（主文本）
+$menuActiveText: #4fc3f7; // 激活态浅蓝色文字
+$subMenuActiveText: #5a7ba0; // 子菜单激活文字（稍深）
+
+$menuBg: #f0f7ff; // 侧边栏背景（浅蓝马卡龙）
+$menuHover: #e6f2ff; // 菜单hover背景（稍深浅蓝）
+$sidebarTitle: #7986cb; // 侧边栏标题（淡紫蓝）
+
+$menuLightBg: #ffffff; // 浅色模式背景（保持白色）
+$menuLightHover: #f8f9ff; // 浅色模式hover（极浅蓝）
+$sidebarLightTitle: #5a7ba0; // 浅色模式标题（蓝灰）
+
+$subMenuBg: #eef7ff; // 子菜单背景（浅蓝）
+$subMenuHover: #e6f2ff; // 子菜单hover（稍深浅蓝）
+
+$sideBarWidth: 200px; // 保持原有宽度
+
+// 导出变量（保持不变）
+:export {
+  menuText: $menuText;
+  menuActiveText: $menuActiveText;
+  subMenuActiveText: $subMenuActiveText;
+  menuBg: $menuBg;
+  menuHover: $menuHover;
+  menuLightBg: $menuLightBg;
+  menuLightHover: $menuLightHover;
+  subMenuBg: $subMenuBg;
+  subMenuHover: $subMenuHover;
+  sideBarWidth: $sideBarWidth;
+  sidebarTitle: $sidebarTitle;
+  sidebarLightTitle: $sidebarLightTitle
+}

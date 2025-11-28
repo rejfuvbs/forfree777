@@ -1,0 +1,22 @@
+{
+    "sourceFile": "src/api/voterecords/records.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1761367877570,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1762135418297,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -83,5 +83,23 @@\n       method: 'post',\r\n       data: data\r\n     })\r\n   })\r\n+}\r\n+\r\n+// 查询投票主题列表（新增）\r\n+export function listTopics(query) {\r\n+  return request({\r\n+    url: '/voterecords/topic/list',\r\n+    method: 'get',\r\n+    params: query\r\n+  })\r\n+}\r\n+\r\n+// 查询投票选项列表（新增）\r\n+export function listOptions(query) {\r\n+  return request({\r\n+    url: '/voterecords/options/list',\r\n+    method: 'get',\r\n+    params: query\r\n+  })\r\n }\n\\ No newline at end of file\n"
+                }
+            ],
+            "date": 1761367877570,
+            "name": "Commit-0",
+            "content": "import request from '@/utils/request'\r\n\r\n// 查询投票记录列表\r\nexport function listRecords(query) {\r\n  return request({\r\n    url: '/voterecords/records/list',\r\n    method: 'get',\r\n    params: query\r\n  })\r\n}\r\n\r\n// 查询投票记录详细\r\nexport function getRecords(id) {\r\n  return request({\r\n    url: '/voterecords/records/' + id,\r\n    method: 'get'\r\n  })\r\n}\r\n\r\n// 新增投票记录\r\nexport function addRecords(data) {\r\n  return request({\r\n    url: '/voterecords/records',\r\n    method: 'post',\r\n    data: data\r\n  })\r\n}\r\n\r\n// 修改投票记录\r\nexport function updateRecords(data) {\r\n  return request({\r\n    url: '/voterecords/records',\r\n    method: 'put',\r\n    data: data\r\n  })\r\n}\r\n\r\n// 删除投票记录\r\nexport function delRecords(id) {\r\n  return request({\r\n    url: '/voterecords/records/' + id,\r\n    method: 'delete'\r\n  })\r\n}\r\n\r\n// 导出投票记录\r\nexport function exportRecords(query) {\r\n  return request({\r\n    url: '/voterecords/records/export',\r\n    method: 'get',\r\n    params: query\r\n  })\r\n}\r\n\r\n// 提交投票 - 修复版本\r\nexport function submitVote(data) {\r\n  return request({\r\n    url: '/voterecords/records/list',\r\n    method: 'get',\r\n    params: { \r\n      pageSize: 1000,\r\n      topicId: data.topicId \r\n    }\r\n  }).then(recordsRes => {\r\n    const records = recordsRes.rows || []\r\n    \r\n    // 检查是否已投票\r\n    const existingVote = records.find(record => \r\n      record.topic_id == data.topicId && \r\n      record.user_id == data.userId\r\n    )\r\n    \r\n    if (existingVote) {\r\n      return Promise.reject({\r\n        code: 400,\r\n        message: '您已经投过票了'\r\n      })\r\n    }\r\n    \r\n    // 如果没有投过票，则提交投票\r\n    return request({\r\n      url: '/voterecords/records',\r\n      method: 'post',\r\n      data: data\r\n    })\r\n  })\r\n}"
+        }
+    ]
+}

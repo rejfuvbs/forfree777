@@ -1,0 +1,30 @@
+{
+    "sourceFile": "src/api/login.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 3,
+            "patches": [
+                {
+                    "date": 1762183189747,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1762183430080,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -0,0 +1,40 @@\n+import request from '@/utils/request'\r\n+\r\n+// 登录方法\r\n+export function login(username, password, code, uuid) {\r\n+  const data = {\r\n+    username,\r\n+    password,\r\n+    code,\r\n+    uuid\r\n+  }\r\n+  return request({\r\n+    url: '/login',\r\n+    method: 'post',\r\n+    data: data\r\n+  })\r\n+}\r\n+\r\n+// 获取用户详细信息\r\n+export function getInfo() {\r\n+  return request({\r\n+    url: '/getInfo',\r\n+    method: 'get'\r\n+  })\r\n+}\r\n+\r\n+// 退出方法\r\n+export function logout() {\r\n+  return request({\r\n+    url: '/logout',\r\n+    method: 'post'\r\n+  })\r\n+}\r\n+\r\n+// 获取验证码\r\n+export function getCodeImg() {\r\n+  return request({\r\n+    url: '/captchaImage',\r\n+    method: 'get'\r\n+  })\r\n+}\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1762183761114,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -36,32 +36,5 @@\n   return request({\r\n     url: '/captchaImage',\r\n     method: 'get'\r\n   })\r\n-}\n-import request from '@/utils/request'\r\n-\r\n-// 登录方法\r\n-export function login(username, password, code, uuid) {\r\n-  const data = {\r\n-    username,\r\n-    password,\r\n-    code,\r\n-    uuid\r\n-  }\r\n-  return request({\r\n-    url: '/login', // 确保路径正确\r\n-    headers: {\r\n-      'Content-Type': 'application/json'\r\n-    },\r\n-    method: 'post',\r\n-    data: data\r\n-  })\r\n-}\r\n-\r\n-// 获取验证码\r\n-export function getCodeImg() {\r\n-  return request({\r\n-    url: '/captchaImage', // 确保路径正确\r\n-    method: 'get'\r\n-  })\r\n }\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1762539500639,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -0,0 +1,40 @@\n+import request from '@/utils/request'\r\n+\r\n+// 登录方法\r\n+export function login(username, password, code, uuid) {\r\n+  const data = {\r\n+    username,\r\n+    password,\r\n+    code,\r\n+    uuid\r\n+  }\r\n+  return request({\r\n+    url: '/login',\r\n+    method: 'post',\r\n+    data: data\r\n+  })\r\n+}\r\n+\r\n+// 获取用户详细信息\r\n+export function getInfo() {\r\n+  return request({\r\n+    url: '/getInfo',\r\n+    method: 'get'\r\n+  })\r\n+}\r\n+\r\n+// 退出方法\r\n+export function logout() {\r\n+  return request({\r\n+    url: '/logout',\r\n+    method: 'post'\r\n+  })\r\n+}\r\n+\r\n+// 获取验证码\r\n+export function getCodeImg() {\r\n+  return request({\r\n+    url: '/captchaImage',\r\n+    method: 'get'\r\n+  })\r\n+}\n\\ No newline at end of file\n"
+                }
+            ],
+            "date": 1762183189747,
+            "name": "Commit-0",
+            "content": "import request from '@/utils/request'\r\n\r\n// 登录方法\r\nexport function login(username, password, code, uuid) {\r\n  const data = {\r\n    username,\r\n    password,\r\n    code,\r\n    uuid\r\n  }\r\n  return request({\r\n    url: '/login', // 确保路径正确\r\n    headers: {\r\n      'Content-Type': 'application/json'\r\n    },\r\n    method: 'post',\r\n    data: data\r\n  })\r\n}\r\n\r\n// 获取验证码\r\nexport function getCodeImg() {\r\n  return request({\r\n    url: '/captchaImage', // 确保路径正确\r\n    method: 'get'\r\n  })\r\n}"
+        }
+    ]
+}
