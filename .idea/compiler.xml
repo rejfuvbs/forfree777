@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="neu-framework" />
+        <module name="neu-carbon-scm" />
+        <module name="neu-system" />
+        <module name="neu-common" />
+        <module name="neu-admin" />
+        <module name="neu-generator" />
+        <module name="neu-quartz" />
+        <module name="neu-carbon-footprint" />
+        <module name="neu-common-biz" />
+        <module name="neu-carbon-mapper" />
+        <module name="neu-carbon-service" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="neu-carbon-bid" target="1.5" />
+      <module name="neu-carbon-mes" target="1.5" />
+      <module name="neu-carbon-report" target="1.5" />
+      <module name="neu-carbon-wms" target="1.5" />
+    </bytecodeTargetLevel>
+  </component>
+</project>

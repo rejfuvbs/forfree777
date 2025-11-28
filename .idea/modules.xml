@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/neu-carbon-bid/neu-carbon-bid.iml" filepath="$PROJECT_DIR$/neu-carbon-bid/neu-carbon-bid.iml" />
+      <module fileurl="file://$PROJECT_DIR$/neu-carbon-mes/neu-carbon-mes.iml" filepath="$PROJECT_DIR$/neu-carbon-mes/neu-carbon-mes.iml" />
+      <module fileurl="file://$PROJECT_DIR$/neu-carbon-report/neu-carbon-report.iml" filepath="$PROJECT_DIR$/neu-carbon-report/neu-carbon-report.iml" />
+      <module fileurl="file://$PROJECT_DIR$/neu-carbon-wms/neu-carbon-wms.iml" filepath="$PROJECT_DIR$/neu-carbon-wms/neu-carbon-wms.iml" />
+    </modules>
+  </component>
+</project>

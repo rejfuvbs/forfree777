@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neu.system.mapper.VoteRecordsMapper">
+    
+    <resultMap type="VoteRecords" id="VoteRecordsResult">
+        <result property="id"    column="id"    />
+        <result property="topicId"    column="topic_id"    />
+        <result property="optionId"    column="option_id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="ipAddress"    column="ip_address"    />
+        <result property="userAgent"    column="user_agent"    />
+        <result property="votedAt"    column="voted_at"    />
+    </resultMap>
+
+    <sql id="selectVoteRecordsVo">
+        select id, topic_id, option_id, user_id, ip_address, user_agent, voted_at from vote_records
+    </sql>
+
+    <select id="selectVoteRecordsList" parameterType="VoteRecords" resultMap="VoteRecordsResult">
+        <include refid="selectVoteRecordsVo"/>
+        <where>  
+            <if test="topicId != null "> and topic_id = #{topicId}</if>
+            <if test="optionId != null "> and option_id = #{optionId}</if>
+            <if test="userId != null  and userId != ''"> and user_id = #{userId}</if>
+            <if test="ipAddress != null  and ipAddress != ''"> and ip_address = #{ipAddress}</if>
+            <if test="userAgent != null  and userAgent != ''"> and user_agent = #{userAgent}</if>
+            <if test="votedAt != null "> and voted_at = #{votedAt}</if>
+        </where>
+    </select>
+    
+    <select id="selectVoteRecordsById" parameterType="Long" resultMap="VoteRecordsResult">
+        <include refid="selectVoteRecordsVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertVoteRecords" parameterType="VoteRecords" useGeneratedKeys="true" keyProperty="id">
+        insert into vote_records (
+            topic_id, option_id, user_id, create_time
+        ) values (
+                     #{topicId}, #{optionId}, #{userId}, NOW()
+                 )
+    </insert>
+
+
+    <update id="updateVoteRecords" parameterType="VoteRecords">
+        update vote_records
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="topicId != null">topic_id = #{topicId},</if>
+            <if test="optionId != null">option_id = #{optionId},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="ipAddress != null">ip_address = #{ipAddress},</if>
+            <if test="userAgent != null">user_agent = #{userAgent},</if>
+            <if test="votedAt != null">voted_at = #{votedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteVoteRecordsById" parameterType="Long">
+        delete from vote_records where id = #{id}
+    </delete>
+
+    <delete id="deleteVoteRecordsByIds" parameterType="String">
+        delete from vote_records where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

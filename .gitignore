@@ -1,0 +1,12 @@
+# 项目排除路径
+/neu-admin/target/
+/neu-carbon-footprint/target/
+/neu-carbon-mapper/target/
+/neu-carbon-scm/target/
+/neu-carbon-service/target/
+/neu-common/target/
+/neu-common-biz/target/
+/neu-framework/target/
+/neu-generator/target/
+/neu-quartz/target/
+/neu-system/target/

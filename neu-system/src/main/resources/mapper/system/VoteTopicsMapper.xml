@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neu.system.mapper.VoteTopicsMapper">
+    
+    <resultMap type="VoteTopics" id="VoteTopicsResult">
+        <result property="id"    column="id"    />
+        <result property="title"    column="title"    />
+        <result property="description"    column="description"    />
+        <result property="startTime"    column="start_time"    />
+        <result property="endTime"    column="end_time"    />
+        <result property="status"    column="status"    />
+        <result property="maxChoices"    column="max_choices"    />
+        <result property="isAnonymous"    column="is_anonymous"    />
+        <result property="totalVotes"    column="total_votes"    />
+        <result property="createdBy"    column="created_by"    />
+        <result property="createdAt"    column="created_at"    />
+        <result property="updatedAt"    column="updated_at"    />
+    </resultMap>
+
+    <sql id="selectVoteTopicsVo">
+        select id, title, description, start_time, end_time, status, max_choices, is_anonymous, total_votes, created_by, created_at, updated_at from vote_topics
+    </sql>
+
+    <select id="selectVoteTopicsList" parameterType="VoteTopics" resultMap="VoteTopicsResult">
+        <include refid="selectVoteTopicsVo"/>
+        <where>  
+            <if test="title != null  and title != ''"> and title = #{title}</if>
+            <if test="description != null  and description != ''"> and description = #{description}</if>
+            <if test="startTime != null "> and start_time = #{startTime}</if>
+            <if test="endTime != null "> and end_time = #{endTime}</if>
+            <if test="status != null "> and status = #{status}</if>
+            <if test="maxChoices != null "> and max_choices = #{maxChoices}</if>
+            <if test="isAnonymous != null "> and is_anonymous = #{isAnonymous}</if>
+            <if test="totalVotes != null "> and total_votes = #{totalVotes}</if>
+            <if test="createdBy != null  and createdBy != ''"> and created_by = #{createdBy}</if>
+            <if test="createdAt != null "> and created_at = #{createdAt}</if>
+            <if test="updatedAt != null "> and updated_at = #{updatedAt}</if>
+        </where>
+    </select>
+    
+    <select id="selectVoteTopicsById" parameterType="Long" resultMap="VoteTopicsResult">
+        <include refid="selectVoteTopicsVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertVoteTopics" parameterType="VoteTopics" useGeneratedKeys="true" keyProperty="id">
+        insert into vote_topics
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="title != null and title != ''">title,</if>
+            <if test="description != null">description,</if>
+            <if test="startTime != null">start_time,</if>
+            <if test="endTime != null">end_time,</if>
+            <if test="status != null">status,</if>
+            <if test="maxChoices != null">max_choices,</if>
+            <if test="isAnonymous != null">is_anonymous,</if>
+            <if test="totalVotes != null">total_votes,</if>
+            <if test="createdBy != null">created_by,</if>
+            <if test="createdAt != null">created_at,</if>
+            <if test="updatedAt != null">updated_at,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="title != null and title != ''">#{title},</if>
+            <if test="description != null">#{description},</if>
+            <if test="startTime != null">#{startTime},</if>
+            <if test="endTime != null">#{endTime},</if>
+            <if test="status != null">#{status},</if>
+            <if test="maxChoices != null">#{maxChoices},</if>
+            <if test="isAnonymous != null">#{isAnonymous},</if>
+            <if test="totalVotes != null">#{totalVotes},</if>
+            <if test="createdBy != null">#{createdBy},</if>
+            <if test="createdAt != null">#{createdAt},</if>
+            <if test="updatedAt != null">#{updatedAt},</if>
+         </trim>
+    </insert>
+
+    <update id="updateVoteTopics" parameterType="VoteTopics">
+        update vote_topics
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="title != null and title != ''">title = #{title},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="startTime != null">start_time = #{startTime},</if>
+            <if test="endTime != null">end_time = #{endTime},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="maxChoices != null">max_choices = #{maxChoices},</if>
+            <if test="isAnonymous != null">is_anonymous = #{isAnonymous},</if>
+            <if test="totalVotes != null">total_votes = #{totalVotes},</if>
+            <if test="createdBy != null">created_by = #{createdBy},</if>
+            <if test="createdAt != null">created_at = #{createdAt},</if>
+            <if test="updatedAt != null">updated_at = #{updatedAt},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteVoteTopicsById" parameterType="Long">
+        delete from vote_topics where id = #{id}
+    </delete>
+
+    <delete id="deleteVoteTopicsByIds" parameterType="String">
+        delete from vote_topics where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
